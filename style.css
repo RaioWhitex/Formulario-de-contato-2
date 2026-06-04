@@ -1,0 +1,194 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple:      #9B27AF;
+  --purple-light:#E8B4F0;
+  --bg:          #F3D9F8;
+  --card-bg:     #ffffff;
+  --input-bg:    #F7EEF9;
+  --input-focus: #9B27AF;
+  --text:        #333;
+  --placeholder: #aaa;
+  --radius:      12px;
+}
+
+/* ── Página ── */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  padding: 24px;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 12px 48px rgba(155, 39, 175, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ── Ilustração ── */
+.illustration {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.illustration img {
+  width: 100%;
+  max-width: 380px;
+  object-fit: contain;
+}
+
+/* ── Lado do formulário ── */
+.form-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ── Título ── */
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 4px;
+}
+
+/* ── Campo com label flutuante ── */
+.field {
+  position: relative;
+}
+
+.field label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 14px;
+  color: var(--placeholder);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 0 4px;
+}
+
+/* Input e textarea */
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  padding: 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  resize: none;
+}
+
+.field textarea {
+  height: 110px;
+}
+
+/* Foco no campo */
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--input-focus);
+  background: #fff;
+}
+
+/* Label sobe quando focado ou preenchido */
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label {
+  top: -9px;
+  font-size: 12px;
+  color: var(--purple);
+  background: #fff;
+}
+
+/* Reordenar label no DOM: label vem depois do input no HTML
+   mas visualmente fica acima — usamos o seletor ~ */
+
+/* ── Botão ── */
+button {
+  width: 100%;
+  padding: 16px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-top: 4px;
+}
+
+button:hover  { background: #7d1f90; }
+button:active { transform: scale(0.98); }
+
+
+/* ════════════════════════════════
+   RESPONSIVO — tela pequena
+   A ilustração some e o card
+   vira coluna única (como imagem 3)
+   ════════════════════════════════ */
+@media (max-width: 680px) {
+
+  body {
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .card {
+    flex-direction: column;
+    padding: 28px 20px;
+    gap: 0;
+    border-radius: 16px;
+  }
+
+  /* Esconde a ilustração */
+  .illustration {
+    display: none;
+  }
+
+  .form-side {
+    width: 100%;
+    gap: 14px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .field input,
+  .field textarea {
+    font-size: 13px;
+  }
+
+  .field textarea {
+    height: 100px;
+  }
+}
